@@ -52,7 +52,7 @@
 \tl_set:Ne \l_tmpa_tl
   { \test_drop_FILEDATE:N \l_tmpa_tl }
 \str_const:Ne \c_test_mdfive_actual_str
-  { \str_mdfive_hash:e { \exp_not:V \l_tmpa_tl } }
+  { \str_mdfive_hash:V \l_tmpa_tl }
 
 \TEST{\test_drop_FILEDATE:N}{
   \cs_new:Npn \test:nn #1#2
