@@ -10,8 +10,8 @@
 
 \START
 
-\str_const:Nn \c_test_mdfive_expected_str { 14FDEBEB6A5E1DEAF9DAD19106C1757C }
-\str_const:Nn \c_test_release_expected_str { 2026-10-19 }
+\str_const:Nn \c_test_mdfive_expected_str { 7E0C61967337C24F65A3FEB21E00C725 }
+\str_const:Nn \c_test_release_expected_str { 2026-11-30 }
 
 % helper to remove version definitions which bumps per l3build release
 \cs_new:Npn \test_drop_FILEDATE:N #1
@@ -76,6 +76,7 @@
 }
 
 \TEST{Check~md5sum~of~regression-test.tex}{
+  % \sys_if_engine_luatex:TF
   \str_if_eq:VVTF \c_test_mdfive_expected_str \c_test_mdfive_actual_str
     {
       \PASSED
