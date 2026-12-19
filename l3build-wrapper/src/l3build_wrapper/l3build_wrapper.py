@@ -237,7 +237,8 @@ class TestSuiteRun:
 
         if self.ts.config:
             add_option(f'-c{self.ts.config}')
-        if args.engine and args.engine not in (self.ts.stdengine, _OPTION_ALL_ENGINES):  # ruff:ignore[PLR6201]
+        if args.engine and args.engine != self.ts.stdengine and \
+              args.engine is not ALL_ENGINES:
             add_option(f'-e{args.engine}')
 
     def parse_known_names(
@@ -331,7 +332,7 @@ class TestSuiteRun:
         self._set_options(args)
         self.options.extend(TestSuiteRun.options_shared)
 
-        if self.target == Target.SAVE and args.engine == _OPTION_ALL_ENGINES:
+        if self.target == Target.SAVE and args.engine is ALL_ENGINES:
             self._save_for_all_engines()
         else:
             # simple case, run l3build on the test suite
@@ -351,7 +352,7 @@ LOGGING_DEFAULT_FORMAT = '[%(name)s %(levelname)-5s] %(message)s'
 
 LOGGER_NAME: Final[str] = 'wrapper'
 
-_OPTION_ALL_ENGINES: Final[str] = '_option_all_engines'
+ALL_ENGINES = sentinel('ALL_ENGINES')
 
 TESTSUITE_DEFAULT: Final = _TestSuiteDefault(
     config='build',
@@ -500,6 +501,13 @@ def wrap_l3build(args: argparse.Namespace) -> None:
         logger.warning('no l3build commands to invoke.')
 
 
+def process_engine(value: str | ALL_ENGINES) -> str | ALL_ENGINES:
+    """Process `-e/--engine` value."""
+    if value is ALL_ENGINES:
+        return value
+    return str(value)
+
+
 # Unlike in vanilla l3build,
 # - options can be intermixed with names,
 # - quite some options are made flags, i.e., they don't take arguments,
@@ -529,7 +537,7 @@ parser.add_argument('names',
 parser.add_argument('--all-engines',
                     dest='engine',
                     action='store_const',
-                    const=_OPTION_ALL_ENGINES,
+                    const=ALL_ENGINES,
                     help='run on all existing test results; '
                          'useful for auto-saving engine-specific tests')
 parser.add_argument('-n', '--dry-run',
@@ -547,7 +555,7 @@ parser.add_argument('-v', '--verbose',
 inherited = parser.add_argument_group('inherited l3build options')
 inherited.add_argument('--dev', action='store_true')
 inherited.add_argument('--dirty', action='store_true')
-inherited.add_argument('-e', '--engine', type=str)
+inherited.add_argument('-e', '--engine', type=process_engine)
 inherited.add_argument('-H', '--halt-on-error', action='store_true')
 inherited.add_argument('-q', '--quiet',
                        action=argparse.BooleanOptionalAction,
