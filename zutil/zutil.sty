@@ -1,4 +1,4 @@
-\ProvidesExplPackage {zutil} {2026-11-10} {0.9.0}
+\ProvidesExplPackage {zutil} {2026-12-30} {0.9.1}
   {Z's utilities}
 
 % shared temp variables
@@ -10,12 +10,13 @@
 % shared message for raising short and one-time messages
 \msg_new:nnn { zutil } { _shared } { #1 }
 
-% minimum required l3kernel version, for `\exp_after:w`
-\IfExplAtLeastF { 2026-09-09 }
+% minimum required l3kernel version, for `\if_token_exist:N`
+\IfExplAtLeastF { 2026-11-26 }
   {
     \msg_critical:nne { zutil } { _shared }
       {
-        Need~l3kernel~#1~or~later.~ Got~\ExplLoaderFileDate.
+        Need~l3kernel~2026-11-26~or~later.~
+        Got~\ExplLoaderFileDate.
       }
   }
 
